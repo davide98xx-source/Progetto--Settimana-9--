@@ -1,0 +1,61 @@
+.nf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+}
+
+.nf-header__left,
+.nf-header__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nf-logo {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #e50914;
+}
+
+.nf-link {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #b3b3b3;
+}
+
+.nf-link--clickable {
+  cursor: pointer;
+}
+
+.nf-link--active {
+  color: #ffffff;
+}
+
+.nf-search {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  outline: none;
+}
+
+.nf-search::placeholder {
+  color: #b3b3b3;
+}
+
+.nf-kids {
+  margin: 0;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.nf-icon {
+  font-size: 1.25rem;
+  color: #ffffff;
+}
