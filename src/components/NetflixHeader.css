@@ -32,6 +32,15 @@
   color: #ffffff;
 }
 
+.nf-clickable {
+  cursor: pointer;
+}
+
+.nf-link--clickable:hover,
+.nf-clickable:hover {
+  opacity: 0.7;
+}
+
 .nf-search {
   padding: 6px 12px;
   font-size: 0.9rem;
@@ -55,4 +64,32 @@
 .nf-icon {
   font-size: 1.25rem;
   color: #ffffff;
+}
+
+/* md e sotto (sotto i 992px): le voci vanno a capo se non ci stanno */
+@media (max-width: 991.98px) {
+  .nf-header {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 16px 24px;
+  }
+}
+
+/* xs e sm (sotto i 768px): 2 voci per riga */
+@media (max-width: 767.98px) {
+  .nf-header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+
+  .nf-header__left,
+  .nf-header__right {
+    display: contents;
+  }
+
+  .nf-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
 }
