@@ -3,6 +3,7 @@ import { IoGridSharp } from 'react-icons/io5'
 import { RiGridFill } from 'react-icons/ri'
 import NetflixHeader from './components/NetflixHeader'
 import Gallery from './components/Gallery'
+import Footer from './components/Footer'
 
 const GALLERIES = {
   'TV Show': {
@@ -27,6 +28,20 @@ function App() {
   const [selected, setSelected] = useState('TV Show')
   const [searchQuery, setSearchQuery] = useState('')
 
+  const [favorites, setFavorites] = useState(() => {
+    const saved = localStorage.getItem('favorites')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  const toggleFavorite = (movie) => {
+    const exists = favorites.some((f) => f.imdbID === movie.imdbID)
+    const updated = exists
+      ? favorites.filter((f) => f.imdbID !== movie.imdbID)
+      : [...favorites, movie]
+    setFavorites(updated)
+    localStorage.setItem('favorites', JSON.stringify(updated))
+  }
+
   const current = GALLERIES[selected]
 
   return (
@@ -36,6 +51,7 @@ function App() {
         selected={selected}
         onSelect={setSelected}
       />
+
       {selected && (
         <div className="nf-subheader">
           <div className="nf-subheader__left">
@@ -53,14 +69,18 @@ function App() {
           </div>
         </div>
       )}
+
       {current && searchQuery && (
         <Gallery
           key={`${current.type}-${searchQuery}`}
           title={`Risultati per "${searchQuery}"`}
           query={searchQuery}
           type={current.type}
+          favorites={favorites}
+          onToggleFavorite={toggleFavorite}
         />
       )}
+
       {current &&
         current.list.map((g) => (
           <Gallery
@@ -68,8 +88,21 @@ function App() {
             title={g.title}
             query={g.query}
             type={current.type}
+            favorites={favorites}
+            onToggleFavorite={toggleFavorite}
           />
         ))}
+
+      {selected === 'My List' && (
+        <Gallery
+          title="I tuoi preferiti"
+          movies={favorites}
+          favorites={favorites}
+          onToggleFavorite={toggleFavorite}
+        />
+      )}
+
+      <Footer />
     </>
   )
 }

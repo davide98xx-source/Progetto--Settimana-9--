@@ -30,7 +30,12 @@ function NetflixHeader({ onSearch, selected, onSelect }) {
           Movie
         </h2>
         <h2 className="nf-link">Recently Added</h2>
-        <h2 className="nf-link">My List</h2>
+        <h2
+          className={`nf-link nf-link--clickable ${selected === "My List" ? "nf-link--active" : ""}`}
+          onClick={() => onSelect("My List")}
+        >
+          My List
+        </h2>
       </div>
 
       <div className="nf-header__right">
