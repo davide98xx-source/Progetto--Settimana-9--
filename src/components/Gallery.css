@@ -15,9 +15,26 @@
   padding: 12px 8px;
 }
 
-.nf-card {
+.nf-item {
   flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.nf-card {
   transition: transform 2s;
+  cursor: pointer;
+}
+
+.nf-watch {
+  padding: 6px 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #e50914;
+  border: none;
+  border-radius: 4px;
   cursor: pointer;
 }
 

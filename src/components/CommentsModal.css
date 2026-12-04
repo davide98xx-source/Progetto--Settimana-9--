@@ -80,3 +80,8 @@
   border-radius: 4px;
   cursor: pointer;
 }
+
+.nf-modal__link {
+  font-weight: bold;
+  color: #e50914;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import CommentsModal from './CommentsModal'
+import StreamingModal from './StreamingModal'
 import './Gallery.css'
 
 const OMDB_KEY = '3725b51b'
@@ -8,6 +9,7 @@ function Gallery({ title, query, type = 'series' }) {
   const storageKey = `gallery_${type}_${query}`
   const [notFound, setNotFound] = useState(false)
   const [selectedMovie, setSelectedMovie] = useState(null)
+  const [streamingMovie, setStreamingMovie] = useState(null)
 
   const [items, setItems] = useState(() => {
     const saved = localStorage.getItem(storageKey)
@@ -48,12 +50,16 @@ function Gallery({ title, query, type = 'series' }) {
       {notFound && <p className="nf-gallery__empty">Nessun risultato</p>}
       <div className="nf-gallery__row">
         {items.map((item) => (
-          <div
-            key={item.imdbID}
-            className="nf-card"
-            onClick={() => setSelectedMovie(item)}
-          >
-            <img src={item.Poster} alt={item.Title} title={item.Title} />
+          <div key={item.imdbID} className="nf-item">
+            <div className="nf-card" onClick={() => setSelectedMovie(item)}>
+              <img src={item.Poster} alt={item.Title} title={item.Title} />
+            </div>
+            <button
+              className="nf-watch"
+              onClick={() => setStreamingMovie(item)}
+            >
+              Guarda
+            </button>
           </div>
         ))}
       </div>
@@ -62,6 +68,13 @@ function Gallery({ title, query, type = 'series' }) {
           key={selectedMovie.imdbID}
           movie={selectedMovie}
           onClose={() => setSelectedMovie(null)}
+        />
+      )}
+      {streamingMovie && (
+        <StreamingModal
+          key={streamingMovie.imdbID}
+          movie={streamingMovie}
+          onClose={() => setStreamingMovie(null)}
         />
       )}
     </section>
