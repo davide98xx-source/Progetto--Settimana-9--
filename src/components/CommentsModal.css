@@ -36,17 +36,44 @@
 }
 
 .nf-modal__comment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin: 8px 0;
 }
 
-.nf-modal__subtitle {
-  text-align: center;
+.nf-modal__comment-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.nf-modal__delete {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  color: #e50914;
+  background: none;
+  border: 1px solid #e50914;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.nf-modal__movie {
+  margin: 4px 0 20px;
+  font-size: 1.1rem;
+  color: #b3b3b3;
 }
 
 .nf-modal__ratings {
   display: flex;
+  justify-content: center;
   gap: 16px;
   margin-bottom: 12px;
+}
+
+.nf-modal__subtitle {
+  text-align: center;
 }
 
 .nf-modal__rating {

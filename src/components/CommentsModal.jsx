@@ -21,6 +21,12 @@ function CommentsModal({ movie, onClose }) {
     setText('')
   }
 
+  const handleDelete = (index) => {
+    const updated = comments.filter((_, i) => i !== index)
+    setComments(updated)
+    localStorage.setItem(storageKey, JSON.stringify(updated))
+  }
+
   return (
     <div className="nf-modal__overlay" onClick={onClose}>
       <div className="nf-modal" onClick={(e) => e.stopPropagation()}>
@@ -28,16 +34,24 @@ function CommentsModal({ movie, onClose }) {
           X
         </button>
 
-        <h2>Movie comments</h2>
-        <br />
+        <h2>Recensioni</h2>
+        <p className="nf-modal__movie">{movie.Title}</p>
 
         {comments.length === 0 && (
           <p className="nf-modal__empty">Nessun commento</p>
         )}
         {comments.map((c, i) => (
-          <p key={i} className="nf-modal__comment">
-            <strong>{c.rating}</strong>: {c.text}
-          </p>
+          <div key={i} className="nf-modal__comment">
+            <span className="nf-modal__comment-text">
+              <strong>{c.rating}</strong>: {c.text}
+            </span>
+            <button
+              className="nf-modal__delete"
+              onClick={() => handleDelete(i)}
+            >
+              Elimina
+            </button>
+          </div>
         ))}
 
         <h3 className="nf-modal__subtitle">Add a comment</h3>
