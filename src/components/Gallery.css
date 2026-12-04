@@ -24,7 +24,7 @@
 }
 
 .nf-card {
-  transition: transform 2s;
+  transition: transform 0.5s;
   cursor: pointer;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .nf-card:hover {
-  transform: scale(1.06);
+  transform: scale(1.12);
 }
 
 .nf-card img {
