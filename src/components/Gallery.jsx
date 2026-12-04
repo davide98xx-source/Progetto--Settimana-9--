@@ -4,7 +4,7 @@ import CommentsModal from './CommentsModal'
 import StreamingModal from './StreamingModal'
 import './Gallery.css'
 
-const OMDB_KEY = '3725b51b'
+const OMDB_KEY = import.meta.env.VITE_OMDB_KEY
 
 function Gallery({
   title,
