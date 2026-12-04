@@ -1,0 +1,38 @@
+.nf-gallery {
+  margin: 24px 40px;
+}
+
+.nf-gallery__title {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.nf-gallery__row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 12px 8px;
+}
+
+.nf-card {
+  flex: 0 0 auto;
+  transition: transform 2s;
+  cursor: pointer;
+}
+
+.nf-card:hover {
+  transform: scale(1.06);
+}
+
+.nf-card img {
+  display: block;
+  height: 220px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.nf-gallery__empty {
+  margin: 0;
+  color: #b3b3b3;
+}

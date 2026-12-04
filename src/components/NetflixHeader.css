@@ -13,11 +13,8 @@
 }
 
 .nf-logo {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #e50914;
+  height: 32px;
+  width: auto;
 }
 
 .nf-link {
